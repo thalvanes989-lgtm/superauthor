@@ -443,6 +443,92 @@
   }
 
   /* =====================================================================
+     TABS — the page was too long to scroll. Five rooms, one open at a time.
+     The hero stays above them; Pass the Pen stays below them.
+     ===================================================================== */
+  .tabs{
+    position:sticky;top:0;z-index:50;margin:34px -22px 0;padding:10px 22px;
+    background:rgba(255,251,238,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .tabs-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+  .tabs-row::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;
+    font-size:14px;font-weight:800;color:var(--grey);
+    border-radius:999px;padding:9px 16px;border:1.5px solid transparent;
+    transition:background .14s ease,color .14s ease;
+  }
+  .tab:hover{color:var(--navy);background:var(--cream)}
+  .tab[aria-selected="true"]{background:var(--navy);color:var(--cream)}
+  .tab .pip{min-width:20px;height:20px;border-radius:999px;padding:0 6px;display:inline-grid;place-items:center;font-size:11.5px;background:var(--yellow);color:var(--navy)}
+  .panel > section:first-child,.panel > .letters-sec:first-child{margin-top:34px}
+  .panel-note{font-size:13.5px;color:var(--grey);margin-top:28px;max-width:62ch}
+  section,.paper,.say{scroll-margin-top:84px}
+
+  /* Music toggle inside the Year in Review */
+  #retroOverlay .sound{
+    position:absolute;top:-46px;left:0;display:inline-flex;align-items:center;gap:7px;
+    color:#9DB4D4;font-size:13px;font-weight:800;
+    border:1.5px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 14px;
+  }
+  #retroOverlay .sound:hover{color:var(--cream);border-color:rgba(255,255,255,.45)}
+  #retroOverlay .sound svg{width:15px;height:15px}
+  #retroOverlay .sound.is-on{color:var(--navy);background:var(--yellow);border-color:var(--yellow)}
+
+  /* Pick a letter for the principal link */
+  .pick{
+    margin-top:14px;display:inline-flex;align-items:center;gap:7px;
+    font-family:'Asap',sans-serif;font-size:12.5px;font-weight:800;color:var(--grey);
+    border:1.5px dashed var(--grey-soft);border-radius:999px;padding:6px 12px;
+  }
+  .pick:hover{color:var(--navy);border-color:var(--navy)}
+  .pick[aria-pressed="true"]{border-style:solid;border-color:var(--navy);background:var(--navy);color:var(--cream)}
+  .pick svg{width:13px;height:13px}
+  .paper .pick-row{display:flex;justify-content:flex-start}
+
+  /* Meeting with your principal */
+  .meet{margin-top:22px;background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:20px;padding:24px 26px}
+  .meet p{font-size:15px;color:var(--ink);max-width:58ch;margin-top:8px}
+  .meet .picked{font-size:15px;font-weight:800;color:var(--navy);margin-top:16px}
+  .meet ul{list-style:none;margin-top:10px;display:grid;gap:6px}
+  .meet li{font-size:14px;color:var(--grey);padding-left:16px;position:relative}
+  .meet li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+  .meet-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .meet-btn{border-radius:999px;padding:11px 20px;font-size:14px;font-weight:800;background:var(--navy);color:var(--cream)}
+  .meet-btn.ghost{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+  .meet-btn:hover{transform:translateY(-1px)}
+  .meet .fine{font-size:13px;color:var(--grey);margin-top:14px}
+
+  /* Your turn: the teacher's own words, two questions */
+  .turn{margin-top:22px;background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--yellow-deep);border-radius:20px;padding:26px 26px 24px}
+  .turn fieldset{border:0}
+  .turn fieldset + fieldset{margin-top:24px}
+  .turn legend{font-size:16.5px;font-weight:700;color:var(--navy);line-height:1.35;padding:0;max-width:52ch}
+  .scale{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .scale label{position:relative;cursor:pointer}
+  .scale input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .scale span{
+    display:block;font-size:13px;font-weight:700;color:var(--grey);
+    border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--cream-soft);
+    transition:background .14s ease,color .14s ease,border-color .14s ease;
+  }
+  .scale input:checked + span{background:var(--navy);border-color:var(--navy);color:var(--cream)}
+  .scale input:focus-visible + span{outline:3px solid var(--blue);outline-offset:2px}
+  .turn textarea{
+    width:100%;margin-top:12px;min-height:96px;resize:vertical;
+    font-family:inherit;font-size:15.5px;line-height:1.5;color:var(--ink);
+    border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--cream-soft);
+  }
+  .turn .private{font-size:13.5px;color:var(--grey);margin-top:10px;max-width:56ch}
+  .consent{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:13.5px;color:var(--grey);max-width:56ch;cursor:pointer}
+  .consent input{margin-top:3px;width:16px;height:16px;accent-color:var(--navy);flex:0 0 auto}
+  .turn-send{margin-top:22px;background:var(--navy);color:var(--cream);border-radius:999px;padding:13px 24px;font-size:15px;font-weight:800}
+  .turn-send:hover{transform:translateY(-2px)}
+  .turn-send[disabled]{opacity:.4;cursor:default;transform:none}
+  .turn-msg{font-size:13.5px;font-weight:700;color:var(--green);margin-top:12px}
+
+  /* =====================================================================
      RETROSPECTIVE OVERLAY — the one layer the teacher can send outward.
      ===================================================================== */
   #retroOverlay{
@@ -650,7 +736,19 @@
     <p class="hero-lede" id="heroLede"></p>
   </div>
 
-  <!-- ============ Letters ============ -->
+  <!-- ============ Tabs ============ -->
+  <nav class="tabs" aria-label="Sections of this page">
+    <div class="tabs-row" role="tablist" id="tabsRow">
+      <button class="tab" type="button" role="tab" id="tab-letters" data-tab="letters" aria-controls="panel-letters">Letters <span class="pip" id="pipLetters" hidden></span></button>
+      <button class="tab" type="button" role="tab" id="tab-review" data-tab="review" aria-controls="panel-review">Year in Review</button>
+      <button class="tab" type="button" role="tab" id="tab-imprint" data-tab="imprint" aria-controls="panel-imprint">Your imprint</button>
+      <button class="tab" type="button" role="tab" id="tab-class" data-tab="class" aria-controls="panel-class">Your class</button>
+      <button class="tab" type="button" role="tab" id="tab-turn" data-tab="turn" aria-controls="panel-turn">Your turn</button>
+    </div>
+  </nav>
+
+  <!-- ============ Panel: Letters ============ -->
+  <div class="panel" role="tabpanel" id="panel-letters" data-panel="letters" aria-labelledby="tab-letters">
   <section id="lettersSection" class="letters-sec">
     <div class="kicker">Written to you</div>
     <h2 id="lettersTitle"></h2>
@@ -669,9 +767,12 @@
   </section>
 
   <p class="privacy">
-    <b>Only you can see this page.</b> Not your principal, not the families, not other teachers. The one exception is your Year in Review below, and only if you decide to send it.
+    <b>Only you can see this page.</b> Not your principal, not the families, not other teachers. Two things can leave it, and only when you send them: your Year in Review, and the letters you pick for your principal.
   </p>
+  </div>
 
+  <!-- ============ Panel: Year in Review ============ -->
+  <div class="panel" role="tabpanel" id="panel-review" data-panel="review" aria-labelledby="tab-review" hidden>
   <!-- ============ Retrospective entry ============ -->
   <section class="retro" id="retro">
     <div>
@@ -705,24 +806,25 @@
     </div>
   </section>
 
-  <!-- ============ Family survey ============ -->
-  <section id="surveySection">
-    <div class="kicker">The family survey</div>
-    <h2>What families told us, in numbers.</h2>
-    <p class="note" id="surveyNote"></p>
-    <div class="survey">
-      <div class="sv-top">
-        <div>
-          <div class="sv-score"><span class="n" id="svRating"></span><span class="of" id="svOf"></span></div>
-          <div class="stars" aria-hidden="true"><span class="bg">★★★★★</span><span class="fg" id="svStars">★★★★★</span></div>
-        </div>
-        <div class="sv-lab" id="svLab"></div>
+  <!-- ============ Meeting with your principal ============ -->
+  <section id="meetSection">
+    <div class="kicker">Meeting with your principal</div>
+    <h2>Bring the year into the room.</h2>
+    <div class="meet">
+      <p>One link for your principal: your Year in Review, plus the letters you pick. Nothing else on this page goes with it.</p>
+      <div class="picked" id="meetCount"></div>
+      <ul id="meetList"></ul>
+      <div class="meet-acts">
+        <button class="meet-btn" type="button" id="meetMake">Create the link</button>
+        <button class="meet-btn ghost" type="button" id="meetPick">Pick letters</button>
       </div>
-      <div id="svItems"></div>
-      <div class="sv-fine">This is what families said, not a measurement of anyone's writing. Families who answer surveys are usually the ones who had a good year, so these numbers lean positive.</div>
+      <p class="fine">Only letters whose families agreed to share them with the school can be picked. You can change the selection until you send it.</p>
     </div>
   </section>
+  </div>
 
+  <!-- ============ Panel: Your imprint ============ -->
+  <div class="panel" role="tabpanel" id="panel-imprint" data-panel="imprint" aria-labelledby="tab-imprint" hidden>
   <!-- ============ Your imprint ============ -->
   <section id="pathSection">
     <div class="kicker">Your imprint</div>
@@ -766,7 +868,10 @@
       </div>
     </div>
   </section>
+  </div>
 
+  <!-- ============ Panel: Your class ============ -->
+  <div class="panel" role="tabpanel" id="panel-class" data-panel="class" aria-labelledby="tab-class" hidden>
   <!-- ============ Cases ============ -->
   <section>
     <div class="kicker">Three worth rereading</div>
@@ -797,7 +902,35 @@
     <h2>What to say about this year.</h2>
     <p class="note">Built from your class's own numbers. Nothing here needs checking before you use it.</p>
     <div class="says" id="says"></div>
+    <p class="panel-note" id="reportNote"></p>
   </section>
+  </div>
+
+  <!-- ============ Panel: Your turn ============ -->
+  <div class="panel" role="tabpanel" id="panel-turn" data-panel="turn" aria-labelledby="tab-turn" hidden>
+  <section id="turnSection">
+    <div class="kicker">Your turn</div>
+    <h2 id="turnTitle"></h2>
+    <p class="note" id="turnNote"></p>
+    <form class="turn" id="turnForm" novalidate>
+      <fieldset>
+        <legend id="turnQ1"></legend>
+        <div class="scale" id="turnScale"></div>
+      </fieldset>
+      <fieldset id="turnOpenSet" hidden>
+        <legend id="turnQ2"></legend>
+        <textarea id="turnOpen" aria-labelledby="turnQ2"></textarea>
+        <p class="private" id="turnPrivate" hidden></p>
+        <label class="consent" id="turnConsent" hidden>
+          <input type="checkbox" id="turnPublic" />
+          <span>SuperAuthor may share this publicly, with my name and my school's name. Leave it unticked to keep it between us.</span>
+        </label>
+      </fieldset>
+      <button class="turn-send" type="submit" id="turnSend" disabled>Send</button>
+      <p class="turn-msg" id="turnMsg" hidden></p>
+    </form>
+  </section>
+  </div>
 
   <!-- ============ Pass the Pen ============ -->
   <section class="pass" id="passpen">
@@ -819,6 +952,10 @@
 <!-- ===================== RETROSPECTIVE OVERLAY ===================== -->
 <div id="retroOverlay" role="dialog" aria-modal="true" aria-label="Your Year in Review">
   <div class="frame">
+    <button class="sound" type="button" id="soundBtn" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zm11-2a3 3 0 11-6 0 3 3 0 016 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span id="soundLabel">Music off</span>
+    </button>
     <button class="close" type="button" id="closeRetro">Close ✕</button>
     <div class="stage" id="stage">
       <div class="progress" id="progress" aria-hidden="true"></div>
@@ -1124,21 +1261,23 @@ var CONFIG = {
      · forTeacher .. the letter that arrives already open at the top. Pick the
                      one that speaks about her, not about the book.
      · share ....... true only when the family ticked external use. That one
-                     letter also appears in the Year in Review, with no names. */
+                     letter also appears in the Year in Review, with no names.
+     · school ...... true when the family ticked "share with the school". Only
+                     these letters can be picked for the principal link. */
   voices: {
     quotes: [
       { text:"He talks about you like you are the reason he can do it. I wanted you to hear that from me and not from him.",
-        from:"Kelly", child:"Jonah", grade:"3rd grade", forTeacher:true },
+        from:"Kelly", child:"Jonah", grade:"3rd grade", forTeacher:true, school:true },
       { text:"She asked if she could fix chapter two. On a Saturday. I said yes before she changed her mind.",
-        from:"Priya", child:"Anika", grade:"3rd grade" },
+        from:"Priya", child:"Anika", grade:"3rd grade", school:true },
       { text:"He read it to his little sister four times the first night. He has never once volunteered to read anything before.",
-        from:"Renata", child:"Diego", grade:"3rd grade" },
+        from:"Renata", child:"Diego", grade:"3rd grade", school:true },
       { text:"He used to say he hated writing. Last week he corrected my grocery list and called it editing.",
-        from:"Marcus", child:"Theo", relation:"dad", grade:"3rd grade", share:true },
+        from:"Marcus", child:"Theo", relation:"dad", grade:"3rd grade", share:true, school:true },
       { text:"I did not know he thought about his grandmother that way until I got to page six. I had to leave the room for a minute.",
         from:"Ana Lucia", child:"Elias", grade:"3rd grade" },
       { text:"English is not the language we speak at home. Her book is the first thing she has written that I could read out loud with her.",
-        from:"Fatima", child:"Layla", grade:"3rd grade" },
+        from:"Fatima", child:"Layla", grade:"3rd grade", school:true },
       { text:"She keeps it on the shelf turned face out, like a store. She rearranges the other books so hers has room.",
         from:"Michelle", child:null, grade:"3rd grade" },
       { text:"My husband took it to work. His entire office has read it now. He will not stop.",
@@ -1163,30 +1302,45 @@ var CONFIG = {
     ]
   },
 
-  /* --- Family survey. SIMULATED RESULTS for the pilot. ---
-     Every item reports what families SAID, never what changed. "Became a
-     stronger writer" is a parent's perception, and the copy always says so.
+  /* --- Family survey. ---
+     Numbers don't live on this page any more: the teacher gets voices here,
+     and the survey results arrive as a separate report by email.
+     · reportNote .. one line under "Your class" saying where the report is.
+                     null hides it (e.g. before the survey has closed). */
+  reportNote: "Your family survey report comes separately, by email, once the survey closes.",
 
-     The class is shown as counts, not percentages: with 14 answers, one
-     family moves a percentage by seven points. Percentages appear only for
-     the all-families aggregate, always with its response count.
+  /* --- Minimums for the Year in Review. ---
+     A card only appears when its number is worth celebrating. Below the
+     minimum the card drops out of the story (and the progress bar) instead of
+     showing a small number. STARTING VALUES, to be calibrated in the pilot. */
+  thresholds: {
+    authors:    5,     /* shelf and count cards */
+    words:      2000,  /* words card */
+    titles:     3,     /* "what they wrote about" card */
+    spotVotes:  50,    /* Spotlight card and section */
+    spotShare:  0.3    /* share of Spotlight authors who got at least one vote */
+  },
 
-     q is the question as asked. Keep it identical to the live survey.
-     Set "all" to null to hide the aggregate lines. */
-  survey: {
-    classResult: { respondents:14, families:26, rating:4.8 },
-    all: { label:"all SuperAuthor families this cycle", respondents:3214, rating:4.7 },
-    items: [
-      { says:"said their child became a stronger writer this year",
-        q:"This year, my child became a stronger writer. (Agree / Strongly agree)",
-        classYes:12, allPct:90 },
-      { says:"said their child still reads or talks about the book at home",
-        q:"Since the publishing party, my child reads or talks about their book at home.",
-        classYes:13, allPct:88 },
-      { says:"said they'd want their child to do SuperAuthor again next year",
-        q:"Would you want your child to take part in SuperAuthor again next year?",
-        classYes:13, allPct:93 }
-    ]
+  /* --- Music in the Year in Review. ---
+     Starts with the first tap inside the story (browsers block autoplay) and
+     stops when the story closes. The teacher can turn it off at any time.
+     · src ..... a licensed audio file URL. null = the built-in melody,
+                 generated in the browser, original and free of any licence.
+     · on ...... whether music starts on by default */
+  music: { src:null, on:true },
+
+  /* --- Your turn: the teacher's own words. Two questions. ---
+     The open question changes with the rating. From positiveFrom up she is
+     asked for a moment and offered public use. Below it she is asked what to
+     change; that answer goes only to the SuperAuthor team, never onto a page,
+     and the public-use box is never shown. Set to null once answered. */
+  teacherSurvey: {
+    q1: "How was this year of SuperAuthor for you?",
+    scale: ["Hard", "Not great", "Okay", "Good", "Wonderful"],
+    positiveFrom: 4,
+    praise: "One moment from this year you won't forget.",
+    critique: "What should we do differently next year?",
+    critiqueNote: "This goes to the SuperAuthor team only. It never appears on any page, and nobody at your school sees it."
   },
 
   /* --- Spotlight. FICTIONAL PLACEHOLDERS for the pilot. ---
@@ -1236,7 +1390,16 @@ var SPELLED = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight
   "Twenty-four", "Twenty-five", "Twenty-six", "Twenty-seven", "Twenty-eight",
   "Twenty-nine", "Thirty"];
 
-var SPOT = CONFIG.spotlight || null;
+var THR = CONFIG.thresholds || {};
+function meets(key, v){ return THR[key] == null || (v != null && v >= THR[key]); }
+
+/* Spotlight shows only when the reach is worth showing: enough votes, and
+   enough of the class's Spotlight authors voted for. */
+var SPOT = (function(s){
+  if (!s || !s.votes || !meets("spotVotes", s.votes)) return null;
+  if (s.participatingAuthors && !meets("spotShare", s.votedAuthors / s.participatingAuthors)) return null;
+  return s;
+})(CONFIG.spotlight);
 
 function $(s){ return document.querySelector(s); }
 function el(tag, cls, txt){
@@ -1576,6 +1739,61 @@ CONFIG.cases.forEach(function(c){
   $("#cases").appendChild(box);
 });
 
+/* ================= Picks for the principal link =================
+   Only letters a family cleared for the school can be picked. The selection
+   is remembered in this browser as a convenience; the real build stores it
+   with the link. */
+var LETTERS = [];
+var PICK_KEY = "sa-picks:" + CONFIG.teacher + ":" + CLASS_YEAR;
+var PICKS = {};
+try { PICKS = JSON.parse(localStorage.getItem(PICK_KEY) || "{}") || {}; } catch (e){ PICKS = {}; }
+var PICK_ICON = "M5 12l5 5L20 7";
+
+function pickLabel(on){ return on ? "Going to your principal" : "Add to principal link"; }
+
+function pickButton(l){
+  var b = el("button", "pick");
+  b.type = "button";
+  b.setAttribute("data-pick", l.id);
+  b.setAttribute("aria-pressed", PICKS[l.id] ? "true" : "false");
+  b.appendChild(svgIcon(PICK_ICON, null, "currentColor"));
+  b.appendChild(el("span", null, pickLabel(!!PICKS[l.id])));
+  b.addEventListener("click", function(){
+    if (PICKS[l.id]) delete PICKS[l.id]; else PICKS[l.id] = true;
+    try { localStorage.setItem(PICK_KEY, JSON.stringify(PICKS)); } catch (e){}
+    syncPicks();
+  });
+  var row = el("div", "pick-row");
+  row.appendChild(b);
+  return row;
+}
+
+function syncPicks(){
+  [].slice.call(document.querySelectorAll("[data-pick]")).forEach(function(b){
+    var on = !!PICKS[b.getAttribute("data-pick")];
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.lastChild.textContent = pickLabel(on);
+  });
+  renderMeet();
+}
+
+function renderMeet(){
+  var sec = $("#meetSection");
+  if (!sec) return;
+  var picked = LETTERS.filter(function(l){ return l.school && PICKS[l.id]; });
+  var pickable = LETTERS.filter(function(l){ return l.school; }).length;
+  $("#meetCount").textContent = picked.length
+    ? "Your Year in Review and " + lower(spelled(picked.length)) +
+      (picked.length === 1 ? " letter" : " letters") + " will go."
+    : "Your Year in Review will go. No letters picked yet" +
+      (pickable ? ": " + lower(spelled(pickable)) + " can be." : ".");
+  var ul = $("#meetList");
+  while (ul.firstChild) ul.removeChild(ul.firstChild);
+  picked.forEach(function(l){
+    ul.appendChild(el("li", null, "From " + l.name + ", " + l.role));
+  });
+}
+
 /* ================= Letters =================
    Family letters and author notes become one stack of mail. One letter
    arrives open; the rest are sealed and open in place. Which ones she has
@@ -1593,9 +1811,10 @@ CONFIG.cases.forEach(function(c){
       id:"f" + i, kind:"family", text:q.text, name:q.from, grade:q.grade,
       role:(q.child ? q.child + "'s " + (q.relation || "mom") : "parent") +
            (q.grade ? " · " + q.grade : ""),
-      featured:!!q.forTeacher, share:!!q.share
+      featured:!!q.forTeacher, share:!!q.share, school:!!q.school
     });
   });
+  LETTERS = letters;
   var families = letters.length;
 
   var authors = 0;
@@ -1648,6 +1867,7 @@ CONFIG.cases.forEach(function(c){
     sign.appendChild(el("span", "sign-name", l.name));
     sign.appendChild(el("span", "sign-role", l.role));
     art.appendChild(sign);
+    if (l.school) art.appendChild(pickButton(l));
     return art;
   }
 
@@ -1690,6 +1910,9 @@ CONFIG.cases.forEach(function(c){
       : spelled(left) + " still sealed.";
     $("#openAll").hidden = done;
     $("#mbNext").hidden = !done;
+    var pip = $("#pipLetters");
+    pip.hidden = done;
+    pip.textContent = String(left);
     var md = $("#mailDone");
     md.hidden = !done;
     if (done) md.textContent = "They stay here, and they go with you. Now see what the year added up to.";
@@ -1744,57 +1967,65 @@ CONFIG.cases.forEach(function(c){
   refresh();
 })();
 
-/* ================= Family survey ================= */
+/* ================= Principal link, report note, Your turn ================= */
+renderMeet();
+$("#meetPick").addEventListener("click", function(){ showTab("letters", true); });
+$("#meetMake").addEventListener("click", function(){
+  var b = this, label = b.textContent;
+  b.textContent = "Prototype: link not wired yet";
+  setTimeout(function(){ b.textContent = label; }, 1800);
+});
+
 (function(){
-  var s = CONFIG.survey;
-  if (!s || !s.classResult || !s.items || !s.items.length){
-    drop($("#surveySection"));
-    return;
+  var n = $("#reportNote");
+  if (CONFIG.reportNote) n.textContent = CONFIG.reportNote; else drop(n);
+})();
+
+(function(){
+  var ts = CONFIG.teacherSurvey;
+  if (!ts){ drop($("#turnSection")); drop($("#tab-turn")); drop($("#panel-turn")); return; }
+
+  $("#turnTitle").textContent = "Families wrote to you. Now it's your turn.";
+  $("#turnNote").textContent = "Two questions. It takes a minute.";
+  $("#turnQ1").textContent = ts.q1;
+
+  var box = $("#turnScale");
+  var rating = null;
+  ts.scale.forEach(function(opt, i){
+    var lab = el("label");
+    var inp = document.createElement("input");
+    inp.type = "radio"; inp.name = "turnRating"; inp.value = String(i + 1);
+    inp.addEventListener("change", function(){ setRating(i + 1); });
+    lab.appendChild(inp);
+    lab.appendChild(el("span", null, opt));
+    box.appendChild(lab);
+  });
+
+  /* The filter: a low rating turns the open question into a private one. */
+  function setRating(r){
+    rating = r;
+    var praise = r >= (ts.positiveFrom || 4);
+    $("#turnOpenSet").hidden = false;
+    $("#turnQ2").textContent = praise ? ts.praise : ts.critique;
+    var priv = $("#turnPrivate");
+    priv.hidden = praise;
+    priv.textContent = praise ? "" : ts.critiqueNote;
+    $("#turnConsent").hidden = !praise;
+    if (!praise) $("#turnPublic").checked = false;
+    $("#turnSend").disabled = false;
   }
-  var c = s.classResult;
 
-  $("#surveyNote").textContent = "One short survey, sent to every family the week after " +
-    "the publishing party. Your class is shown as counts, because with " + c.respondents +
-    " answers a single family moves a percentage by " +
-    Math.round(100 / c.respondents) + " points.";
-
-  $("#svRating").textContent = c.rating.toFixed(1);
-  $("#svOf").textContent = "out of 5";
-  $("#svStars").style.width = (c.rating / 5 * 100) + "%";
-
-  var lab = $("#svLab");
-  lab.appendChild(document.createTextNode("Average rating for this year's experience, from the " +
-    c.respondents + " of " + c.families + " families in " + CONFIG.room + " who answered."));
-  if (s.all){
-    lab.appendChild(el("small", null, "Across " + s.all.label + ": " +
-      s.all.rating.toFixed(1) + " from " + num(s.all.respondents) + " responses."));
-  }
-
-  var box = $("#svItems");
-  s.items.forEach(function(it){
-    var row = el("div", "sv-item");
-    var head = el("div", "sv-head");
-    head.appendChild(el("span", "cnt", it.classYes + " of " + c.respondents));
-    head.appendChild(el("span", "txt", "families " + it.says + "."));
-    row.appendChild(head);
-
-    var dots = el("div", "sv-dots");
-    dots.setAttribute("aria-hidden", "true");
-    for (var k = 0; k < c.respondents; k++){
-      dots.appendChild(el("i", k < it.classYes ? "on" : null));
-    }
-    row.appendChild(dots);
-
-    if (s.all && it.allPct != null){
-      var all = el("div", "sv-all", "Across " + s.all.label + ": ");
-      all.appendChild(el("b", null, it.allPct + "%"));
-      all.appendChild(document.createTextNode(" " + it.says + "."));
-      row.appendChild(all);
-    }
-    if (it.q) row.appendChild(el("div", "sv-q", "Asked: " + it.q));
-    box.appendChild(row);
+  $("#turnForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if (!rating) return;
+    var m = $("#turnMsg");
+    m.hidden = false;
+    m.textContent = rating >= (ts.positiveFrom || 4)
+      ? "Prototype: answers aren't saved yet. Thank you for this one."
+      : "Prototype: answers aren't saved yet. Thank you for telling us.";
   });
 })();
+
 
 /* ================= Spotlight =================
    Runs before the story-navigation block reads [data-card], so a removed
@@ -2027,29 +2258,50 @@ function renderRetro(){
   $("[data-believed-sub]").textContent = "For " + AUTHORS_ALL +
     " kids, that was you. Your photo is on the author page of every one of their books.";
 
+  /* Below a minimum, a card leaves the story instead of showing a small number. */
+  function dropCard(sel){ drop($(sel).closest("[data-card]")); }
+
   /* Shelf */
-  $("[data-shelf-eyebrow]").textContent = context;
-  $("[data-shelf-count]").textContent = AUTHORS_NOW;
-  var shelf = $("[data-shelf]");
-  coverSequence(AUTHORS_NOW).forEach(function(u, i){
-    shelf.appendChild(bookTile(u, i * 26));
-  });
+  if (meets("authors", AUTHORS_NOW)){
+    $("[data-shelf-eyebrow]").textContent = context;
+    $("[data-shelf-count]").textContent = AUTHORS_NOW;
+    var shelf = $("[data-shelf]");
+    coverSequence(AUTHORS_NOW).forEach(function(u, i){
+      shelf.appendChild(bookTile(u, i * 26));
+    });
+  } else {
+    dropCard("[data-shelf]");
+  }
 
   /* Words */
-  $("[data-words-eyebrow]").textContent = context;
-  $("[data-words-number]").textContent = num(CONFIG.words);
-  $("[data-words-sub]").innerHTML = "That's longer than <em>" + CONFIG.wordsCompare + "</em>.";
+  if (meets("words", CONFIG.words)){
+    $("[data-words-eyebrow]").textContent = context;
+    $("[data-words-number]").textContent = num(CONFIG.words);
+    var ws = $("[data-words-sub]");
+    if (CONFIG.wordsCompare){
+      ws.appendChild(document.createTextNode("That's longer than "));
+      ws.appendChild(el("em", null, CONFIG.wordsCompare));
+      ws.appendChild(document.createTextNode("."));
+    }
+  } else {
+    dropCard("[data-words-number]");
+  }
 
   /* Titles */
-  var titles = $("[data-titles]");
-  CONFIG.titles.forEach(function(t){
-    var line = el("div", "title-line");
-    line.appendChild(document.createTextNode(t[0]));
-    line.appendChild(el("em", null, t[1]));
-    titles.appendChild(line);
-  });
-  $("[data-titles-line]").textContent =
-    spelled(AUTHORS_NOW) + " stories nobody had ever told before.";
+  var tl = CONFIG.titles || [];
+  if (meets("titles", tl.length)){
+    var titles = $("[data-titles]");
+    tl.forEach(function(t){
+      var line = el("div", "title-line");
+      line.appendChild(document.createTextNode(t[0]));
+      line.appendChild(el("em", null, t[1]));
+      titles.appendChild(line);
+    });
+    $("[data-titles-line]").textContent =
+      spelled(AUTHORS_NOW) + " stories nobody had ever told before.";
+  } else {
+    dropCard("[data-titles]");
+  }
 
   /* Share */
   $("[data-share-badge]").innerHTML = badgeSVG(LV_INDEX, "earned");
@@ -2064,6 +2316,10 @@ function renderRetro(){
   var strip = $("[data-share-strip]");
   coverSequence(4).forEach(function(u){ strip.appendChild(bookTile(u, null)); });
 }
+
+/* Build the cards first: anything dropped never enters the sequence or
+   the progress bar. */
+renderRetro();
 
 /* ---- Story navigation ---- */
 var overlay = $("#retroOverlay");
@@ -2107,16 +2363,115 @@ btnNext.addEventListener("click", function(){ go(1); });
 $("#tapPrev").addEventListener("click", function(){ go(-1); });
 $("#tapNext").addEventListener("click", function(){ go(1); });
 
+/* ---- Music ----
+   With no src, an original music-box melody is generated in the browser
+   (I–V–vi–IV, 84 bpm): nothing to license, nothing to host. A src plays a
+   licensed file on loop instead. Started from the click that opens the
+   story, since browsers only allow sound after a user gesture. */
+var Music = (function(){
+  var cfg = CONFIG.music || null;
+  var on = !!(cfg && cfg.on);
+  var ctx = null, master = null, timer = null, audio = null;
+  var nextT = 0, step = 0;
+  var EIGHTH = 60 / 84 / 2;
+  var BARS = [
+    { bass:48, arp:[60,64,67,72], mel:[76,null,79,null] },
+    { bass:43, arp:[59,62,67,71], mel:[74,null,71,null] },
+    { bass:45, arp:[57,60,64,69], mel:[72,null,76,null] },
+    { bass:41, arp:[57,60,65,69], mel:[77,76,72,null] }
+  ];
+  var PATTERN = [0,1,2,3,2,1,2,1];
+
+  function hz(m){ return 440 * Math.pow(2, (m - 69) / 12); }
+  function note(m, t, len, vol, type){
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type || "sine";
+    o.frequency.value = hz(m);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    o.connect(g); g.connect(master);
+    o.start(t); o.stop(t + len + 0.05);
+  }
+  function schedule(){
+    while (nextT < ctx.currentTime + 0.25){
+      var bar = BARS[Math.floor(step / 8) % BARS.length];
+      var i = step % 8;
+      note(bar.arp[PATTERN[i]], nextT, 1.1, 0.16, "triangle");
+      if (i === 0) note(bar.bass, nextT, 3.2, 0.22, "sine");
+      if (i % 2 === 0 && bar.mel[i / 2]) note(bar.mel[i / 2], nextT, 1.6, 0.13, "sine");
+      nextT += EIGHTH;
+      step++;
+    }
+  }
+  function start(){
+    if (!cfg || !on) return;
+    try {
+      if (cfg.src){
+        if (!audio){ audio = new Audio(cfg.src); audio.loop = true; audio.volume = 0.5; }
+        audio.currentTime = 0;
+        var p = audio.play(); if (p && p.catch) p.catch(function(){});
+        return;
+      }
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!ctx){ ctx = new AC(); }
+      if (ctx.resume) ctx.resume();
+      stopGen();
+      master = ctx.createGain();
+      master.gain.setValueAtTime(0.0001, ctx.currentTime);
+      master.gain.exponentialRampToValueAtTime(0.5, ctx.currentTime + 1.2);
+      master.connect(ctx.destination);
+      nextT = ctx.currentTime + 0.08; step = 0;
+      schedule();
+      timer = setInterval(schedule, 60);
+    } catch (e){}
+  }
+  function stopGen(){
+    if (timer){ clearInterval(timer); timer = null; }
+    if (master && ctx){
+      var m = master;
+      try {
+        m.gain.cancelScheduledValues(ctx.currentTime);
+        m.gain.setValueAtTime(Math.max(m.gain.value, 0.0001), ctx.currentTime);
+        m.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.4);
+      } catch (e){}
+      setTimeout(function(){ try { m.disconnect(); } catch (e){} }, 500);
+      master = null;
+    }
+  }
+  function stop(){
+    if (audio){ try { audio.pause(); } catch (e){} }
+    stopGen();
+  }
+  function paint(){
+    var b = $("#soundBtn");
+    b.classList.toggle("is-on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    $("#soundLabel").textContent = on ? "Music on" : "Music off";
+  }
+  if (!cfg){ drop($("#soundBtn")); return { start:function(){}, stop:function(){} }; }
+  $("#soundBtn").addEventListener("click", function(){
+    on = !on;
+    paint();
+    if (on) start(); else stop();
+  });
+  paint();
+  return { start:start, stop:stop };
+})();
+
 function openRetro(){
   index = 0;
   renderStory();
   overlay.classList.add("is-open");
   document.body.classList.add("is-locked");
+  Music.start();
   $("#closeRetro").focus();
 }
 function closeRetro(){
   overlay.classList.remove("is-open");
   document.body.classList.remove("is-locked");
+  Music.stop();
   $("#openRetro").focus();
 }
 
@@ -2141,8 +2496,66 @@ document.addEventListener("keydown", function(e){
   });
 });
 
+/* ================= Tabs =================
+   One panel open at a time. The open tab lives in the URL hash, so a link
+   (or an email) can open the page on a given tab: #review, #turn… Any
+   in-page link to something inside a closed panel opens that panel first. */
+var TAB_NAMES = [].slice.call(document.querySelectorAll("[data-tab]"))
+  .map(function(t){ return t.getAttribute("data-tab"); });
+
+function showTab(name, scroll){
+  if (TAB_NAMES.indexOf(name) === -1) name = TAB_NAMES[0];
+  [].slice.call(document.querySelectorAll("[data-tab]")).forEach(function(t){
+    var on = t.getAttribute("data-tab") === name;
+    t.setAttribute("aria-selected", on ? "true" : "false");
+    t.tabIndex = on ? 0 : -1;
+  });
+  [].slice.call(document.querySelectorAll("[data-panel]")).forEach(function(p){
+    p.hidden = p.getAttribute("data-panel") !== name;
+  });
+  try { history.replaceState(null, "", "#" + name); } catch (e){}
+  if (scroll){
+    var bar = document.querySelector(".tabs");
+    var top = bar.getBoundingClientRect().top + window.pageYOffset;
+    if (window.pageYOffset > top) window.scrollTo(0, top);
+  }
+}
+
+(function(){
+  var row = $("#tabsRow");
+  row.addEventListener("click", function(e){
+    var t = e.target.closest("[data-tab]");
+    if (t) showTab(t.getAttribute("data-tab"), true);
+  });
+  row.addEventListener("keydown", function(e){
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    var cur = TAB_NAMES.indexOf(document.querySelector('[data-tab][aria-selected="true"]').getAttribute("data-tab"));
+    var nx = (cur + (e.key === "ArrowRight" ? 1 : -1) + TAB_NAMES.length) % TAB_NAMES.length;
+    showTab(TAB_NAMES[nx], false);
+    document.querySelector('[data-tab="' + TAB_NAMES[nx] + '"]').focus();
+  });
+
+  /* In-page links into a closed panel */
+  document.addEventListener("click", function(e){
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute("href").slice(1);
+    if (!id) return;
+    if (TAB_NAMES.indexOf(id) !== -1){ e.preventDefault(); showTab(id, true); return; }
+    var target = document.getElementById(id);
+    if (!target) return;
+    var panel = target.closest("[data-panel]");
+    if (!panel) return;
+    e.preventDefault();
+    showTab(panel.getAttribute("data-panel"), false);
+    target.scrollIntoView({ behavior:"smooth", block:"start" });
+  });
+
+  var start = (location.hash || "").slice(1);
+  showTab(TAB_NAMES.indexOf(start) !== -1 ? start : TAB_NAMES[0], false);
+})();
+
 /* ================= Boot ================= */
-renderRetro();
 renderStory();
 </script>
 </body>
