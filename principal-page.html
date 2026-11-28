@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Your school's year of authors · SuperAuthor</title>
+<title>Principal Page · SuperAuthor (pilot prototype)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
@@ -186,6 +186,21 @@
   .sv-dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
   .sv-dots i{width:13px;height:13px;border-radius:50%;background:var(--line)}
   .sv-dots i.on{background:var(--navy)}
+
+  .sv-n{font-size:13px;font-weight:700;color:var(--grey);margin-top:6px}
+  .nps-bar{margin-top:14px}
+  #npsKey{margin-top:10px}
+
+  /* ================= Newsletter edition ================= */
+  .news{margin-top:22px;background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  .news-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 22px;background:var(--cream);border-bottom:1px solid var(--line)}
+  .news-head .tag{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}
+  .news-head .subj{font-size:13.5px;color:var(--grey);font-weight:600}
+  .news-prev{padding:22px;background:#EEF1F5}
+  .news-acts{display:flex;gap:10px;flex-wrap:wrap;padding:16px 22px 10px;border-top:1px solid var(--line)}
+  .news-acts button{font-size:13.5px;font-weight:800;border-radius:999px;padding:10px 18px;border:2px solid var(--navy);color:var(--navy)}
+  .news-acts button.solid{background:var(--navy);color:var(--cream)}
+  .news-fine{font-size:12.5px;color:var(--grey);padding:0 22px 16px}
 
   /* ================= In their words ================= */
   .words{display:flex;gap:16px;margin-top:22px;align-items:flex-start}
@@ -560,10 +575,13 @@
     <div class="survey">
       <div class="sv-top" id="svTop">
         <div>
-          <div class="sv-score"><span class="n" id="svRating"></span><span class="of">out of 5</span></div>
-          <div class="stars" aria-hidden="true"><span class="bg">★★★★★</span><span class="fg" id="svStars">★★★★★</span></div>
+          <div class="sv-score"><span class="n" id="npsScore"></span><span class="of">NPS</span></div>
         </div>
-        <div class="sv-lab" id="svLab"></div>
+        <div class="sv-lab">
+          <div id="svLab"></div>
+          <div class="dist nps-bar" id="npsBar" aria-hidden="true"></div>
+          <div class="dist-key" id="npsKey"></div>
+        </div>
       </div>
       <div id="svItems"></div>
       <div id="svTeachers"></div>
@@ -641,7 +659,8 @@
   <section id="kitSection">
     <div class="kicker">Show your community</div>
     <h2>Families chose a school where children become authors. Let the next ones see it.</h2>
-    <p class="note">Written from your school's own numbers, ready to paste into a newsletter, an admissions page or a staff email.</p>
+    <p class="note">A newsletter edition ready to paste into your school email, and short texts for every audience. All written from your school's own numbers.</p>
+    <div class="news" id="news"></div>
     <div class="says" id="says"></div>
     <div class="assets" id="assets"></div>
   </section>
@@ -728,15 +747,16 @@
         </div>
       </article>
 
-      <!-- The room. Dropped when attendance isn't known. -->
-      <article class="card card-navy" data-card id="roomCard">
+      <!-- Families who came to see the book on the platform. Party attendance
+           isn't countable, so it never appears. Dropped below the minimum. -->
+      <article class="card card-navy" data-card id="platformCard">
         <div class="glow glow-tr" aria-hidden="true"></div>
-        <span class="eyebrow">The publishing party</span>
+        <span class="eyebrow">Families showed up</span>
         <div class="rbody">
-          <div class="huge" data-room-number></div>
-          <p class="lede">people came to hear them read.</p>
+          <div class="huge sm" data-plat-number></div>
+          <p class="lede">families logged in to see their child's book.</p>
           <div class="rule"></div>
-          <p class="sub" data-room-sub></p>
+          <p class="sub" data-plat-sub></p>
         </div>
       </article>
 
@@ -856,8 +876,9 @@
    · School aggregate only. No teacher names, no per-classroom results.
    · No revenue. Volume and impact only.
    · No renewal ask. Next year is drawn as already there.
-   · Survey results as counts with the total and the question beside them,
-     published as they came in.
+   · Survey results as percentages, always with the number who answered and
+     the question as asked. Below the minimums in CONFIG.volume, a result
+     doesn't show.
 
    THE PAGE FILLS OVER TIME. Every data block is optional: set it to null (or
    leave its list empty) and its section, its Year in Review card and any
@@ -946,40 +967,66 @@ var CONFIG = {
   ],
 
   /* --- How families showed up. SIMULATED for the pilot. ---
-     Behaviour, not opinion: what families did because their child was
-     published. Volume and impact only, never revenue.
-     · n ..... the number
-     · of .... optional total, shown as "149 of 168"
-     · l ..... the label
-     · room .. true on the one figure that feeds the Year in Review's
-               "people came to hear them read" card
-     Sources: QR form ("how many people came with you?"), orders, invite
-     messages copied, book-page visits. Drop any line you can't source. */
+     Behaviour, not opinion, and only what the platform can count. Presence
+     at the publishing party can't be counted, so it isn't here.
+     Volume and impact only, never revenue.
+     · n ......... the number
+     · of ........ optional total, shown as "152 of 168"
+     · l ......... the label
+     · platform .. true on the one figure that feeds the Year in Review's
+                   "families showed up" card: families who logged in
+     Sources: platform logins, orders, invitations shared from the platform,
+     book-page visits. Drop any line the platform can't count yet. */
   showedUp: [
-    { n:149, of:168, l:"families were in the room at a publishing party" },
-    { n:512, l:"people came in all: parents, grandparents, siblings, neighbours", room:true },
+    { n:152, of:168, l:"families logged in to see their child's book", platform:true },
     { n:231, l:"books went home with families" },
-    { n:388, l:"invitations sent by families to relatives and friends" },
+    { n:388, l:"invitations shared by families with relatives and friends" },
     { n:47,  l:"books ordered by a relative outside the household" },
     { n:2940, l:"visits to your authors' book pages" }
   ],
 
-  /* --- Surveys. SIMULATED RESULTS for the pilot. ---
-     Every item reports what people SAID, never what changed. q is the
-     question as asked: keep it identical to the live survey.
+  /* --- What shows, by volume. STARTING VALUES, to be calibrated. ---
+     What a school sees depends on how much data it has.
+     · minRespondents .. below this, the family survey doesn't show at all
+     · fullFrom ........ from here up, each result also shows its full answer
+                         scale and the all-families comparison
+     · minPositivePct .. a survey result enters the Year in Review only from
+                         this percentage up
+     · platformShare ... the "families showed up" card needs at least this
+                         share of families logged in
+     · spotVotes ....... Spotlight shows only from this many votes */
+  volume: {
+    minRespondents: 10,
+    fullFrom:       30,
+    minPositivePct: 60,
+    platformShare:  0.3,
+    spotVotes:      50
+  },
 
-     parents: each item shows its full answer scale with counts, lowest
-     option first. "positive" is how many options, counted from the top,
-     make up the headline count.
+  /* --- Surveys. SIMULATED RESULTS for the pilot. ---
+     Emailed to families after the publishing party. Kept short: the NPS
+     question plus two items. Every item reports what people SAID, never what
+     changed. q is the question as asked: keep it identical to the live survey.
+
+     Results show as percentages, always with the number who answered beside
+     them, so a small school reads clearly without hiding its sample size.
+
+     parents.nps: answers to the 0 to 10 question, grouped. NPS = % promoters
+     (9-10) minus % detractors (0-6). nps.all adds the all-families score.
+     parents.items: full answer scale with counts, lowest option first.
+     "positive" is how many options, counted from the top, make up the
+     headline percentage. "all" adds the all-families line; null hides it.
      teachers: school aggregate only. Hidden automatically when fewer than
-     minTeachers answered, so no answer can be traced to a person.
-     "all" adds the all-families line; set it to null to hide it. */
+     minTeachers answered, so no answer can be traced to a person. */
   survey: {
     parents: {
       respondents: 141,
-      pride: 4.8,
-      prideQ: "How proud are you of your child's book? (1 to 5)",
-      all: { label:"all SuperAuthor families this cycle", respondents:3214, pride:4.7 },
+      nps: {
+        q: "How likely are you to recommend SuperAuthor to another family? (0 to 10)",
+        promoters: 98, passives: 31, detractors: 12,
+        all: { label:"all SuperAuthor families this cycle", score:58, respondents:3214 }
+      },
+      all: { label:"all SuperAuthor families this cycle", respondents:3214 },
       items: [
         { says:"said their child's interest in reading increased",
           q:"Since writing their own book, my child's interest in reading has…",
@@ -1077,16 +1124,24 @@ var CONFIG = {
   kit: {
     says: [
       { to:"To your current families", for:"Newsletter, re-enrollment season",
-        text:"This year, 168 of our students became published authors. Each one wrote and illustrated a book of their own, and 512 of you came to hear them read from it. It was our fourth publishing party. The Class of 2027 starts writing in the fall." },
+        text:"This year, 168 of our students became published authors. Each one wrote and illustrated a book of their own, and you shared 388 invitations so relatives and friends could read along. It was our fourth publishing party. The Class of 2027 starts writing in the fall." },
       { to:"To families considering your school", for:"Admissions page, open house",
         text:"At Mandarin Charter, students write, illustrate and publish a book of their own. 483 of our students have become published authors since 2023. Ask to see the shelf when you visit." },
       { to:"To your team", for:"Staff email, staff meeting",
-        text:"168 books exist because seven of you made room for them. 512 people came to our publishing parties to hear children read their own words. Thank you for a fourth year of this.",
-        surveyText:"168 books exist because seven of you made room for them. Families told us what it meant: 118 of the 141 who answered our survey said their child's interest in reading increased. Thank you for a fourth year of this." },
+        text:"168 books exist because seven of you made room for them. 152 families logged in to see their child's book, and they shared it with relatives and friends 388 times. Thank you for a fourth year of this.",
+        surveyText:"168 books exist because seven of you made room for them. Families told us what it meant: 84% of the 141 who answered our survey said their child's interest in reading increased. Thank you for a fourth year of this." },
       { to:"To another principal, or your board", for:"A conversation, a board update",
-        text:"Seven of our classrooms ran SuperAuthor this year. 168 students published a book and 149 of their families came to the publishing party.",
-        surveyText:"Seven of our classrooms ran SuperAuthor this year. 168 students published a book, 149 of their families came to the publishing party, and 118 of 141 surveyed families said their child's interest in reading increased." }
+        text:"Seven of our classrooms ran SuperAuthor this year. 168 students published a book and 152 of their families logged in to see it.",
+        surveyText:"Seven of our classrooms ran SuperAuthor this year. 168 students published a book, 152 of their families logged in to see it, and 84% of the 141 families who answered our survey said their child's interest in reading increased." }
     ],
+    /* The newsletter edition: one block, ready to paste into a school email
+       or newsletter, beyond social media. Built from the numbers above; only
+       family words marked public travel in it, without names. null hides it. */
+    newsletter: {
+      subject: "Our authors' year, in one page",
+      intro: "Every year our classrooms turn into publishing houses. This year, each of these students wrote and illustrated a book of their own, and published it with their name on the cover.",
+      closing: "The Class of 2027 starts writing in the fall. If you know a family looking at schools, tell them to ask to see the shelf."
+    },
     assets: [
       { name:"Year in Review images", desc:"Story and post sizes, for your school's social channels and newsletter.", cta:"Get images" },
       { name:"Published Authors badge", desc:"Your school's current level, for your website and email signature.", cta:"Get badge" },
@@ -1152,11 +1207,20 @@ CONFIG.levels.forEach(function(l, i){ if (PARTIES >= l.parties) LV_INDEX = i; })
 var LEVEL = CONFIG.levels[LV_INDEX];
 var NEXT_LEVEL = CONFIG.levels[LV_INDEX + 1] || null;
 
+var VOL = CONFIG.volume || {};
+function meets(k, v){ return VOL[k] == null || (v != null && v >= VOL[k]); }
+function pctOf(a, b){ return b ? Math.round(a / b * 100) : 0; }
+
 var SV = CONFIG.survey || {};
-var PARENTS = (SV.parents && SV.parents.items && SV.parents.items.length) ? SV.parents : null;
+var PARENTS = (SV.parents && SV.parents.items && SV.parents.items.length &&
+  meets("minRespondents", SV.parents.respondents)) ? SV.parents : null;
+/* From fullFrom answers up, results also show their full scale and the
+   all-families comparison. Below it, the percentage and its n only. */
+var FULL = !!(PARENTS && meets("fullFrom", PARENTS.respondents));
 var TEACH = (SV.teachers && SV.teachers.items && SV.teachers.items.length &&
   SV.teachers.respondents >= (SV.teachers.minTeachers || 4)) ? SV.teachers : null;
-var SPOT = (CONFIG.spotlight && CONFIG.spotlight.votes) ? CONFIG.spotlight : null;
+var SPOT = (CONFIG.spotlight && CONFIG.spotlight.votes &&
+  meets("spotVotes", CONFIG.spotlight.votes)) ? CONFIG.spotlight : null;
 var SHOWED = (CONFIG.showedUp && CONFIG.showedUp.length) ? CONFIG.showedUp : null;
 var VOICES = (CONFIG.voices && CONFIG.voices.quotes && CONFIG.voices.quotes.length)
   ? CONFIG.voices : null;
@@ -1209,14 +1273,15 @@ $("#ctx").textContent = SCHOOL + " · Class of " + CLASS_YEAR + " · For " + CON
 })();
 
 /* ================= How families showed up ================= */
-var ROOM = null;
+var PLAT = null;
 (function(){
   if (!SHOWED){ drop($("#showSection")); return; }
   $("#showNote").textContent = "Before anyone was asked an opinion, this is what " +
-    "families did because their child had a book with their name on the cover.";
+    "families did because their child had a book with their name on the cover. " +
+    "Counted by the platform, not estimated.";
   var box = $("#showFigs");
   SHOWED.forEach(function(f){
-    if (f.room) ROOM = f;
+    if (f.platform) PLAT = f;
     var d = el("div", "fig");
     var n = el("div", "n", num(f.n));
     if (f.of) n.appendChild(el("small", null, " of " + num(f.of)));
@@ -1233,20 +1298,36 @@ var ROOM = null;
   var box = $("#svItems");
   if (PARENTS){
     var p = PARENTS;
-    $("#surveyNote").textContent = "One short survey, by QR code at the publishing party " +
-      "and by email afterwards. " + p.respondents + " of your " + num(FAMILIES) +
-      " families answered. Every result is shown with its full count and the question as asked.";
+    $("#surveyNote").textContent = "One short survey, emailed to families after the " +
+      "publishing party. " + p.respondents + " of your " + num(FAMILIES) +
+      " families answered. Each result shows the share of families who answered, " +
+      "how many that is, and the question as asked.";
 
-    if (p.pride){
-      $("#svRating").textContent = p.pride.toFixed(1);
-      $("#svStars").style.width = (p.pride / 5 * 100) + "%";
+    var nps = p.nps;
+    if (nps){
+      var ntot = nps.promoters + nps.passives + nps.detractors;
+      var score = Math.round((nps.promoters - nps.detractors) / ntot * 100);
+      $("#npsScore").textContent = (score > 0 ? "+" : "") + score;
       var lab = $("#svLab");
-      lab.appendChild(document.createTextNode("Average answer from " + p.respondents +
-        " families to: “" + p.prideQ + "”"));
-      if (p.all && p.all.pride){
-        lab.appendChild(el("small", null, "Across " + p.all.label + ": " +
-          p.all.pride.toFixed(1) + " from " + num(p.all.respondents) + " responses."));
+      lab.appendChild(document.createTextNode("Net Promoter Score from the " + ntot +
+        " families who answered: “" + nps.q + "”"));
+      if (FULL && nps.all){
+        lab.appendChild(el("small", null, "Across " + nps.all.label + ": " +
+          (nps.all.score > 0 ? "+" : "") + nps.all.score + " from " +
+          num(nps.all.respondents) + " responses."));
       }
+      var nbar = $("#npsBar"), nkey = $("#npsKey");
+      [["promoters", nps.promoters, "9 to 10", "s3"],
+       ["passives", nps.passives, "7 to 8", "s2"],
+       ["detractors", nps.detractors, "0 to 6", "s0"]].forEach(function(g){
+        var seg = el("i", g[3]);
+        seg.style.width = (g[1] / ntot * 100) + "%";
+        nbar.appendChild(seg);
+        var k = el("span", g[3]);
+        k.appendChild(el("b", null, pctOf(g[1], ntot) + "%"));
+        k.appendChild(document.createTextNode(" " + g[0] + " (" + g[2] + ")"));
+        nkey.appendChild(k);
+      });
     } else {
       drop($("#svTop"));
     }
@@ -1254,9 +1335,11 @@ var ROOM = null;
     p.items.forEach(function(it){
       var row = el("div", "sv-item");
       var head = el("div", "sv-head");
-      head.appendChild(el("span", "cnt", positiveCount(it) + " of " + p.respondents));
-      head.appendChild(el("span", "txt", "families " + it.says + "."));
+      head.appendChild(el("span", "cnt", pctOf(positiveCount(it), p.respondents) + "%"));
+      head.appendChild(el("span", "txt", "of families " + it.says + "."));
       row.appendChild(head);
+      row.appendChild(el("div", "sv-n", positiveCount(it) + " of the " + p.respondents +
+        " who answered"));
 
       var dist = el("div", "dist");
       dist.setAttribute("aria-hidden", "true");
@@ -1270,10 +1353,12 @@ var ROOM = null;
         k.appendChild(document.createTextNode(" " + s[0]));
         key.appendChild(k);
       });
-      row.appendChild(dist);
-      row.appendChild(key);
+      if (FULL){
+        row.appendChild(dist);
+        row.appendChild(key);
+      }
 
-      if (p.all && it.allPct != null){
+      if (FULL && p.all && it.allPct != null){
         var all = el("div", "sv-all", "Across " + p.all.label + ": ");
         all.appendChild(el("b", null, it.allPct + "%"));
         all.appendChild(document.createTextNode(" " + it.says + "."));
@@ -1601,9 +1686,116 @@ function spineRow(n, seed){
   }
 })();
 
+/* ================= Newsletter edition =================
+   One email-ready block. The preview IS the pasted email: the same HTML,
+   with inline styles, goes to the clipboard, plus a plain-text version for
+   email tools that refuse rich paste. */
+function esc(s){
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function renderNewsletter(){
+  var nl = KIT && KIT.newsletter;
+  var box = $("#news");
+  if (!nl){ drop(box); return; }
+
+  var quotes = [];
+  if (VOICES) VOICES.quotes.forEach(function(q){
+    if (q.public && q.kind === "family" && quotes.length < 2) quotes.push(q);
+  });
+  var stats = [[num(AUTHORS_NOW), "students published a book"]];
+  if (PLAT) stats.push([num(PLAT.n), "families logged in to see it"]);
+  stats.push(SPOT ? [num(SPOT.votes), "Spotlight votes from readers"]
+                  : [num(CONFIG.words), "words, every one theirs"]);
+  var headline = num(AUTHORS_NOW) + " of our students became published authors this year.";
+
+  var F = "font-family:Arial,Helvetica,sans-serif;";
+  var h = '<div style="' + F + 'max-width:560px;margin:0 auto;background:#ffffff;' +
+    'border-radius:12px;overflow:hidden;color:#1B2430">';
+  if (CONFIG.heroImage){
+    h += '<img src="' + esc(CONFIG.heroImage) + '" alt="" width="560" ' +
+      'style="display:block;width:100%;height:auto;max-height:240px;object-fit:cover">';
+  }
+  h += '<div style="padding:26px 28px 6px">';
+  h += '<div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;' +
+    'color:#6A7382">' + esc(SCHOOL + " · Class of " + CLASS_YEAR) + '</div>';
+  h += '<h1 style="font-size:26px;line-height:1.15;margin:10px 0 0;color:#12294B">' +
+    esc(headline) + '</h1>';
+  h += '<p style="font-size:15px;line-height:1.6;margin:14px 0 0">' + esc(nl.intro) + '</p>';
+  h += '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" ' +
+    'style="margin:20px 0 0;background:#12294B;border-radius:10px"><tr>';
+  stats.forEach(function(s){
+    h += '<td style="padding:16px 10px;text-align:center;vertical-align:top">' +
+      '<div style="font-size:25px;font-weight:700;color:#FFCC2A">' + esc(s[0]) + '</div>' +
+      '<div style="font-size:12px;line-height:1.35;color:#C6D6EC;margin-top:4px">' +
+      esc(s[1]) + '</div></td>';
+  });
+  h += '</tr></table>';
+  quotes.forEach(function(q){
+    h += '<p style="font-size:17px;line-height:1.5;font-style:italic;color:#12294B;' +
+      'margin:20px 0 0;padding-left:14px;border-left:3px solid #F5B800">“' + esc(q.text) +
+      '”<br><span style="font-size:12.5px;font-style:normal;color:#6A7382">A ' +
+      esc(q.by) + '</span></p>';
+  });
+  h += '<p style="font-size:15px;line-height:1.6;margin:20px 0 0">' + esc(nl.closing) + '</p>';
+  h += '<p style="font-size:12px;color:#93A0B2;margin:22px 0 20px">Written and illustrated by ' +
+    esc(SCHOOL) + ' students with SuperAuthor.</p>';
+  h += '</div></div>';
+
+  var plain = [SCHOOL + " · Class of " + CLASS_YEAR, "", headline, "", nl.intro, ""]
+    .concat(stats.map(function(s){ return s[0] + " " + s[1]; }))
+    .concat(quotes.map(function(q){ return "\n“" + q.text + "” (a " + q.by + ")"; }))
+    .concat(["", nl.closing]).join("\n");
+
+  var head = el("div", "news-head");
+  head.appendChild(el("span", "tag", "Newsletter edition"));
+  head.appendChild(el("span", "subj", "Subject: " + nl.subject));
+  box.appendChild(head);
+
+  var prev = el("div", "news-prev");
+  prev.innerHTML = h;
+  [].slice.call(prev.querySelectorAll("img")).forEach(function(img){
+    img.addEventListener("error", function(){ img.style.display = "none"; });
+  });
+  box.appendChild(prev);
+
+  var acts = el("div", "news-acts");
+  var copy = el("button", "solid", "Copy as email");
+  copy.type = "button";
+  copy.addEventListener("click", function(){
+    function ok(){ copy.textContent = "Copied. Paste it into your email";
+      setTimeout(function(){ copy.textContent = "Copy as email"; }, 2200); }
+    function no(){ copy.textContent = "Select the preview to copy it";
+      setTimeout(function(){ copy.textContent = "Copy as email"; }, 2200); }
+    try {
+      if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write){
+        navigator.clipboard.write([new ClipboardItem({
+          "text/html": new Blob([h], { type:"text/html" }),
+          "text/plain": new Blob([plain], { type:"text/plain" })
+        })]).then(ok, function(){
+          navigator.clipboard.writeText(plain).then(ok, no);
+        });
+      } else if (navigator.clipboard){
+        navigator.clipboard.writeText(plain).then(ok, no);
+      } else { no(); }
+    } catch (e){ no(); }
+  });
+  acts.appendChild(copy);
+  ["Download as PDF", "Download as Word doc"].forEach(function(t){
+    var b = el("button", null, t);
+    b.type = "button";
+    b.setAttribute("data-share", "");
+    acts.appendChild(b);
+  });
+  box.appendChild(acts);
+  box.appendChild(el("p", "news-fine", "Only family words cleared for public use appear " +
+    "here, without names. The numbers update with this page."));
+}
+
 /* ================= Show your community ================= */
 (function(){
   if (!KIT){ drop($("#kitSection")); return; }
+  renderNewsletter();
 
   (KIT.says || []).forEach(function(s){
     var text = (s.surveyText && PARENTS) ? s.surveyText : s.text;
@@ -1736,21 +1928,25 @@ function renderRetro(){
   });
   $("[data-titles-line]").textContent = num(AUTHORS_NOW) + " stories nobody had ever told before.";
 
-  /* The room */
-  if (ROOM){
-    $("[data-room-number]").textContent = num(ROOM.n);
-    $("[data-room-sub]").textContent = "Parents, grandparents, siblings and neighbours, " +
-      "in the room while a child read their own book out loud.";
+  /* Families on the platform */
+  if (PLAT && meets("platformShare", PLAT.of ? PLAT.n / PLAT.of : 1)){
+    var pn = $("[data-plat-number]");
+    pn.textContent = num(PLAT.n);
+    if (PLAT.of) pn.appendChild(el("small", null, "of " + num(PLAT.of) + " families"));
+    $("[data-plat-sub]").textContent = "Each one opened a book with their child's name " +
+      "on the cover, and most of them sent it on.";
   } else {
-    drop($("#roomCard"));
+    drop($("#platformCard"));
   }
 
   /* One survey result */
-  if (PARENTS){
-    var it = PARENTS.items[0];
+  var svIt = PARENTS ? PARENTS.items[0] : null;
+  var svPct = svIt ? pctOf(positiveCount(svIt), PARENTS.respondents) : null;
+  if (svIt && meets("minPositivePct", svPct)){
+    var it = svIt;
     var sn = $("[data-survey-number]");
-    sn.textContent = String(positiveCount(it));
-    sn.appendChild(el("small", null, "of " + PARENTS.respondents + " families who answered"));
+    sn.textContent = svPct + "%";
+    sn.appendChild(el("small", null, "of the " + PARENTS.respondents + " families who answered"));
     $("[data-survey-line]").textContent = it.says + ".";
     $("[data-survey-sub]").textContent = "Asked: " + it.q;
   } else {
