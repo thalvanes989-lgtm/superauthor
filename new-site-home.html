@@ -122,7 +122,7 @@ a:hover .arr,a:focus-visible .arr{transform:translateX(4px)}
 <section class="hero" aria-label="Introduction">
   <!-- Vídeo mudo em loop, sem controles. TODO dev: cortar/comprimir para 2–4 MB, gerar WebM, servir por CDN. -->
   <video autoplay muted loop playsinline preload="metadata" aria-hidden="true" poster="https://superauthor.com/wp-content/uploads/2026/07/imagem-1-scaled.png">
-    <source src="https://superauthor.com/wp-content/uploads/2026/12/PXL_20260302_190007225.mp4" type="video/mp4">
+    <source src="http://superauthor.com/wp-content/uploads/2026/12/PXL_20260302_190007225-1.mp4" type="video/mp4">
   </video>
   <div class="wrap">
     <h1 class="display">Reluctant writers become published <span class="mark">authors.</span></h1>
@@ -1107,7 +1107,7 @@ document.querySelectorAll('img[data-img]').forEach(function(i){ i.src = window.S
   const N = STOPS.length, $ = id => document.getElementById('bj-' + id);
   const stage = $('stage'), rail = $('rail');
   document.documentElement.classList.add('js');
-  rail.innerHTML = STOPS.map((s, i) => `<li><button class="stop" type="button" data-i="${i + 1}"><b>${i + 1}</b><span>${s[0]}</span></button></li>`).join('');
+  rail.innerHTML = STOPS.map((s, i) => `<li><button class="stop" type="button" data-i="i+1"><b>{i + 1}</b><span>${s[0]}</span></button></li>`).join('');
   const stops = [...rail.querySelectorAll('.stop')];
   let cur = 1, handT = [];
 
@@ -1225,3 +1225,5 @@ document.querySelectorAll('img[data-img]').forEach(function(i){ i.src = window.S
 </script>
 </body>
 </html>
+
+
